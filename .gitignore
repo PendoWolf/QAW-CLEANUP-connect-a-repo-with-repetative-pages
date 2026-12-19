@@ -5,3 +5,7 @@ build/
 .env.local
 .DS_Store
 *.tsbuildinfo
+
+# Pendo build tracking: private manifest and generated runtime module
+.pendo-build/
+web/src/pendo-build.js
