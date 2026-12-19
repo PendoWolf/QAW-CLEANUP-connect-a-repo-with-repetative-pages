@@ -21,6 +21,14 @@ export default function ProductDetailPage() {
   const addToCart = () => {
     setAdded(true);
     trackEvent("add-to-cart", { productId: product.id });
+    // Pendo Track Event: the product was added to the cart.
+    // The event name must match the registered track type exactly.
+    window.pendo?.track?.("Product added to cart", {
+      product_id: product.id,
+      product_name: product.name,
+      product_category: product.category,
+      product_price: product.price,
+    });
   };
 
   return (
