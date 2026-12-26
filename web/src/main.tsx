@@ -2,6 +2,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App";
+import { buildId } from "./pendo-build.js";
 
 let visitorId = localStorage.getItem('demo-visitor-id');
 let accountId = localStorage.getItem('demo-account-id');
@@ -16,6 +17,7 @@ if (!accountId) {
 }
 
 pendo.initialize({
+  buildId,
   visitor: {
     id: visitorId,
   },
